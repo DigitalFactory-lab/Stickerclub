@@ -2,7 +2,9 @@
 
 Application de vote tactile pour les ateliers de la Digital Factory. Sur un écran partagé, chaque participant touche son visuel préféré, voit le compteur augmenter et appuie sur **Au suivant**. L’onglet **Résultats** affiche le classement.
 
-[Ouvrir l’application](https://sticker-club-df.systemb.chatgpt.site)
+[Ouvrir le vote sur GitHub Pages](https://digitalfactory-lab.github.io/Stickerclub/)
+
+La version GitHub Pages fonctionne directement sur l’écran de l’atelier. Les images, le code du Studio et les votes sont conservés dans le navigateur de cet appareil (IndexedDB). La version serveur décrite plus bas dispose de son propre stockage.
 
 ## Préparer une séance
 

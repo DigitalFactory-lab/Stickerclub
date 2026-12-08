@@ -1,13 +1,11 @@
 <!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sticker Club · Vote tactile</title>
-  <meta http-equiv="refresh" content="0; url=https://sticker-club-df.systemb.chatgpt.site/">
-  <link rel="canonical" href="https://sticker-club-df.systemb.chatgpt.site/">
-</head>
-<body>
-  <p><a href="https://sticker-club-df.systemb.chatgpt.site/">Ouvrir Sticker Club et voter</a></p>
-</body>
-</html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sticker Club · Vote tactile</title><link rel="icon" href="./public/favicon.svg"><link rel="stylesheet" href="./app/globals.css"><style>[hidden]{display:none!important}.manageList .iconBtn{font-size:21px}.localNote{font-size:.9rem}.notice{font-weight:bold}.rankValue{white-space:nowrap}</style></head>
+<body><header><div class="top"><a href="#" class="brand" aria-label="Sticker Club, accueil"><span class="mark">ϟ</span>Sticker<span class="soft">Club</span></a><button type="button" class="studio" id="open" disabled>Studio</button></div></header>
+<main><section class="hero"><div class="heroText"><div class="eyebrow"><span class="liveDot"></span>VOTE TACTILE</div><h1>À toi de <em>voter.</em></h1><p>Touche ton visuel préféré pour lui donner ta voix.</p></div><div class="heroArt" aria-hidden="true"><div class="dots"></div><img src="./public/reactions-ballon.webp" alt=""></div></section>
+<section class="collection"><div class="sectionTop"><div><div class="eyebrow purple">LA SÉLECTION</div><h2 id="heading">Le mur des votes</h2></div><div class="toggle"><button id="gallery" class="active" aria-pressed="true">Galerie</button><button id="results" aria-pressed="false">Résultats</button></div></div><p class="stats" id="stats" aria-live="polite">Chargement des visuels…</p><p id="error" class="error" role="alert"></p><div id="wall" class="grid"></div></section></main>
+<footer><span>Sticker Club · Digital Factory</span><button id="fullscreen">Plein écran</button></footer>
+<dialog id="receipt" class="ack" aria-labelledby="receiptTitle"><div class="ackArt"><img id="picked" alt=""></div><div class="modalBody"><div class="eyebrow purple">VOTE ENREGISTRÉ</div><h2 id="receiptTitle">Ça compte !</h2><p id="count"></p><button class="primary" id="next">Au suivant</button></div></dialog>
+<dialog id="studio" aria-labelledby="studioTitle"><div class="modalBody"><div class="modalHead"><div class="eyebrow purple">ESPACE ANIMATION</div><button class="iconBtn" id="close" aria-label="Fermer et verrouiller">×</button></div><h2 id="studioTitle">Le Studio</h2><form id="login"><p id="prompt"></p><label>Code d’animation<input id="pin" type="password" inputmode="numeric" pattern="[0-9]{6,12}" minlength="6" maxlength="12" required autocomplete="off"></label><label id="repeatLabel">Confirme ton code<input id="repeat" type="password" inputmode="numeric" autocomplete="off"></label><button class="primary" id="unlock">Ouvrir le studio</button></form>
+<div id="controls" hidden><p>Choisis les images qui apparaissent sur le mur.</p><input type="file" id="files" accept="image/*" multiple hidden><button class="primary" id="add">Ajouter des images</button><div class="manageList" id="list"></div><button id="reset" class="reset">Remettre les votes à zéro</button><button class="primary" id="lock">Verrouiller et voter</button></div><p id="note" role="status"></p><p class="localNote">Les images et les votes sont enregistrés dans ce navigateur sur cet appareil.</p></div></dialog>
+<template id="voteIcon"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 32h40l7 10v15H5V42zM5 42h54M21 36h22"/><path d="m19 15 19-9 10 20-19 9z" fill="#faf9f5"/><path d="m27 20 5 2 4-9"/></svg></template>
+<noscript>Active JavaScript pour ouvrir le mur de vote.</noscript><script type="module" src="./pages/vote.js"></script></body></html>
