@@ -52,12 +52,34 @@ function openPreview(item) {
   image.alt = item.title;
   $("sticker-preview").showModal();
 }
+function drawWinnerActions(ranked) {
+  const panel = $("winner-actions");
+  panel.replaceChildren();
+  panel.hidden = !showResults || !ranked[0]?.votes;
+  if (panel.hidden) return;
+  const winners = ranked.filter(item => item.votes === ranked[0].votes);
+  panel.append(make("p", "notice", winners.length === 1
+    ? "Sticker en tête · " + winners[0].title
+    : "Ex æquo · choisis le sticker à préparer."));
+  for (const item of winners) {
+    const link = make("a", "primary", winners.length === 1
+      ? "Ouvrir dans Cut Studio"
+      : "Ouvrir « " + item.title + " » dans Cut Studio");
+    const destination = new URL("../Stickers/", location.href);
+    destination.hash = new URLSearchParams({sticker: item.id}).toString();
+    link.href = destination.href;
+    link.target = "_blank";
+    link.rel = "noopener";
+    panel.append(link);
+  }
+}
 function draw() {
   const total = items.reduce((sum,i) => sum+i.votes,0);
   $("stats").textContent = items.length+" visuel"+(items.length>1?"s":"")+" · "+total+" vote"+(total>1?"s":"")+" au total";
   $("heading").textContent = showResults ? "Le classement" : "Le mur des votes";
   const wall = $("wall"); wall.replaceChildren(); wall.className = showResults ? "ranking" : "grid";
   const ordered = showResults ? [...items].sort((a,b) => b.votes-a.votes) : items;
+  drawWinnerActions(ordered);
   if (!ordered.length) wall.append(make("p","empty","Ajoute tes premiers visuels dans le Studio."));
   ordered.forEach((item,index) => {
     if (showResults) {
