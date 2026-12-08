@@ -45,6 +45,13 @@ function source(item) {
 function thumbnail(item) {
   const img = make("img"); img.alt = ""; img.src = source(item); return img;
 }
+function openPreview(item) {
+  $("preview-title").textContent = item.title;
+  const image = $("preview-image");
+  image.src = source(item);
+  image.alt = item.title;
+  $("sticker-preview").showModal();
+}
 function draw() {
   const total = items.reduce((sum,i) => sum+i.votes,0);
   $("stats").textContent = items.length+" visuel"+(items.length>1?"s":"")+" · "+total+" vote"+(total>1?"s":"")+" au total";
@@ -62,7 +69,15 @@ function draw() {
     const card=make("button","card"), art=make("span","art"), cap=make("span","caption"), counter=make("span","voteCount");
     art.style.backgroundColor=colors[index%colors.length];art.append(thumbnail(item));counter.append($("voteIcon").content.cloneNode(true),item.votes+" voix");
     cap.append(make("strong","",item.title),counter);card.append(art,cap);card.setAttribute("aria-label","Voter pour "+item.title);
-    card.onclick=()=>vote(item);wall.append(card);
+    card.onclick=()=>vote(item);
+    const tile = make("div", "sticker-tile");
+    const zoom = make("button", "sticker-zoom");
+    zoom.type = "button";
+    zoom.setAttribute("aria-label", "Agrandir « " + item.title + " »");
+    zoom.append($("zoom-icon").content.cloneNode(true));
+    zoom.onclick = () => openPreview(item);
+    tile.append(card, zoom);
+    wall.append(tile);
   });
 }
 async function refresh() { items=(await read("images")).sort((a,b)=>a.order-b.order);draw(); }
